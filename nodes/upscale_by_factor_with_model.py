@@ -35,9 +35,7 @@ class VSLinx_UpscaleByFactorWithModel:
                 overlap=8,
                 upscale_amount=upscale_model.scale,
             )
-            # ComfyUI's Lanczos resize already clamps during conversion to pixels.
-            if upscale_method != "lanczos":
-                samples = samples.clamp(0.0, 1.0)
+            samples.clamp_(0.0, 1.0)
 
             old_w = int(image.shape[2])
             old_h = int(image.shape[1])
