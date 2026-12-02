@@ -222,6 +222,10 @@ You can find an example workflow [here](https://github.com/user-attachments/asse
 <img width="512" height="512" src="https://github.com/user-attachments/assets/8c4d8a46-42e9-4da0-ab72-7d00b5bd7d8f"/>
 
 ## Changelog
+### v.1.17.2
+- fixed ``Forward/Bypass on Boolean (Any)`` and ``Forward/Mute on Boolean (Any)`` ignoring a boolean that comes from a subgraph input set through the subgraph node's own widget: the widget value is now read when nothing is connected to that input from outside.
+- ``Upscale by Factor (With Model)`` now clamps the upscaled image in place instead of allocating a second full-size copy, lowering peak memory for all resize methods (thanks to DublikuntMux, #41).
+
 ### v.1.17.1
 - ``Better Image Preview`` now lays out multiple images like the built-in Preview Image node, picking the column count that shows them as large as possible instead of always using small square tiles. The dark background behind the images was removed.
 - right-clicking the images of ``Better Image Preview`` now opens ComfyUI's node menu (including Open/Copy/Save Image for the hovered or shown image) instead of the browser's context menu.
