@@ -285,11 +285,16 @@ function resolveBooleanAtLink(graph, linkId, seen = new Set()) {
 
   // Subgraph boundary: ComfyUI uses a negative origin_id (e.g. -10) on links
   // that come from the outer graph. origin_slot is the outer node's input index.
+  // An unlinked outer input takes its value from the subgraph node's promoted widget.
   if (link.origin_id < 0) {
     const parent = findParentNode(graph);
     if (!parent) return null;
     const outerInput = parent.node.inputs?.[link.origin_slot];
-    if (!outerInput || outerInput.link == null) return null;
+    if (!outerInput) return null;
+    if (outerInput.link == null) {
+      const w = parent.node.getWidgetFromSlot(outerInput);
+      return typeof w?.value === "boolean" ? w.value : null;
+    }
     return resolveBooleanAtLink(parent.graph, outerInput.link, new Set(seen));
   }
 
